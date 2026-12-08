@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-045204-CA40-pascadi-all-levels-character-second-moment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $0\\le j\\le k$, let $\\Gamma_{p^k}(p^j)$ be the kernel of the entrywise reduction $G\\to\\mathrm{SL}_2(\\mathbb Z/p^j\\mathbb Z)$, where $G=\\mathrm{SL}_2(\\mathbb Z/p^k\\mathbb Z)$. In particular $\\Gamma_{p^k}(1)=G$ and $\\Gamma_{p^k}(p^k)=\\{I\\}$. The character is $\\chi(g)=\\operatorname{Tr}(\\rho(g))$ for a finite-dimensional complex irreducible representation $\\rho$ of $G$. It is primitive if $\\rho$ acts nontrivially on $\\Gamma_{p^k}(p^{k-1})$, equivalently if $\\rho$ does not factor through reduction modulo $p^{k-1}$.\n\nDoes there exist an absolute constant $C>0$ such that for every prime $p$, every integer $k\\ge1$, every integer $0\\le j\\le k$, and every primitive irreducible character $\\chi$ of $G$,\n$$\n  \\sum_{g\\in\\Gamma_{p^k}(p^j)} |\\chi(g)|^2\n  \\ \\ge\\ C\\,\\frac{p^{3k-j}}{k-j+1}\\,?\n$$",
+          "title": "Pascadi’s all-level lower bound for the character second moment in SL₂",
+          "value": "The lower bound controls the denominator in Pascadi’s non-abelian amplification inequality. Extending it to every level gives the local character estimate needed for a wider range of modulus factorizations in Proposition 5.3 and Theorem 1.2."
+        },
+        "zh": {
+          "statement": "对 $0\\le j\\le k$，设 $G=\\mathrm{SL}_2(\\mathbb Z/p^k\\mathbb Z)$，记 $\\Gamma_{p^k}(p^j)$ 为逐项约化 $G\\to\\mathrm{SL}_2(\\mathbb Z/p^j\\mathbb Z)$ 的核。特别地，$\\Gamma_{p^k}(1)=G$，$\\Gamma_{p^k}(p^k)=\\{I\\}$。设 $\\chi(g)=\\operatorname{Tr}(\\rho(g))$，其中 $\\rho$ 是 $G$ 的有限维复不可约表示。如果 $\\rho$ 在 $\\Gamma_{p^k}(p^{k-1})$ 上作用非平凡，等价地，$\\rho$ 无法通过模 $p^{k-1}$ 的约化分解，则称 $\\chi$ 为原始特征标。\n\n是否存在绝对常数 $C>0$，使得对每个素数 $p$、每个整数 $k\\ge1$、每个整数 $0\\le j\\le k$ 以及 $G$ 的每个原始不可约特征标 $\\chi$，均有\n$$\n  \\sum_{g\\in\\Gamma_{p^k}(p^j)} |\\chi(g)|^2\n  \\ \\ge\\ C\\,\\frac{p^{3k-j}}{k-j+1}\\,?\n$$",
+          "title": "Pascadi 的 SL₂ 全层特征标模平方和下界",
+          "value": "该下界控制 Pascadi 非阿贝尔放大不等式的分母。推广到全部层数可为命题 5.3 和定理 1.2 中更广的模数分解范围提供所需的局部特征标估计。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexandru Pascadi"
+        ],
+        "locator": "arXiv:2511.08445v2, §5.2, Remark immediately after Lemma 5.4, all-level extension for 0 ≤ j ≤ k. Same question in v1, §5.2, Remark after Lemma 5.4.",
+        "path": "README.md",
+        "prior_credit": "Pascadi proves the stated bound for j = 0 and k/2 ≤ j ≤ k in Lemma 5.4. The remark proposes extending it to 1 ≤ j < k/2. Notation 3.14 defines the congruence kernel and Definition 3.18 defines primitivity.",
+        "revision": "bfb9c3950c4ff2e8ae3cd62ed6b03e3deeb3a3e7",
+        "sha256": "01360fed703ab2f3e66512656247c5ce185fd95190f81eb00d9b257b17f180b1"
+      },
+      "state": "preparing",
+      "target_digest": "304cbda12828ff3955451249c00e57e297c3ffe9a78504d3e36a16bcc1b37562"
+    }
+  }
 }
