@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "be the kernel of the entrywise reduction $G\\to\\mathrm{SL}_2(\\mathbb Z/p^j\\mathbb Z)$, where $G=\\mathrm{SL}_2(\\mathbb Z/p^k\\mathbb Z)$.",
+      "id": "group-and-congruence-kernel",
+      "lean_fragment": "abbrev pascadiSL2 (p k : ℕ) :=\n  Matrix.SpecialLinearGroup (Fin 2) (ZMod (p ^ k))\n\ndef pascadiCongruenceKernel (p k j : ℕ) (hj : j ≤ k) : Subgroup (pascadiSL2 p k) :=\n  (Matrix.SpecialLinearGroup.map (n := Fin 2)\n    (ZMod.castHom (pow_dvd_pow p hj) (ZMod (p ^ j)))).ker",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The character is $\\chi(g)=\\operatorname{Tr}(\\rho(g))$ for a finite-dimensional complex irreducible representation $\\rho$ of $G$. It is primitive if $\\rho$ acts nontrivially on $\\Gamma_{p^k}(p^{k-1})$",
+      "id": "primitive-irreducible-character",
+      "lean_fragment": "def pascadiPrimitive {p k : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]\n    (ρ : Representation ℂ (pascadiSL2 p k) V) : Prop :=\n  ∃ g : pascadiCongruenceKernel p k (k - 1) (Nat.sub_le k 1), ρ g.val ≠ 1\n\nnoncomputable def pascadiCharacterSquareSum {p k : ℕ} [NeZero (p ^ k)]\n    {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]\n    (ρ : Representation ℂ (pascadiSL2 p k) V) (j : ℕ) (hj : j ≤ k) : ℝ := by\n  classical\n  exact ∑ g : pascadiCongruenceKernel p k j hj, Complex.normSq (ρ.character g.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist an absolute constant $C>0$ such that for every prime $p$, every integer $k\\ge1$, every integer $0\\le j\\le k$, and every primitive irreducible character $\\chi$ of $G$,",
+      "id": "uniform-all-level-second-moment",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧\n    ∀ (p k : ℕ) (hp : p.Prime) (_ : 0 < k) (j : ℕ) (hj : j ≤ k),\n      letI : NeZero (p ^ k) := ⟨pow_ne_zero k hp.ne_zero⟩\n      ∀ (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]\n        (ρ : Representation ℂ (pascadiSL2 p k) V),\n        ρ.IsIrreducible → pascadiPrimitive ρ →\n          C * (p : ℝ) ^ (3 * k - j) / ((k - j + 1 : ℕ) : ℝ) ≤\n            pascadiCharacterSquareSum ρ j hj",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bfb9c3950c4ff2e8ae3cd62ed6b03e3deeb3a3e7",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for one uniform lower bound across every congruence layer, including the intermediate layers 1 ≤ j < k/2.",
+      "credit": "Alexandru Pascadi proposed the extension on 11 November 2025 in arXiv:2511.08445v1, in the remark after Lemma 5.4, and retained it in v2 (21 June 2026). His Lemma 5.4 proves the bound for j = 0 and k/2 ≤ j ≤ k.",
+      "motivation": "Pascadi uses this local character second moment in the denominator of his non-abelian amplification argument in §5.2. The all-level estimate would broaden the admissible modulus factorizations in Proposition 5.3 and Theorem 1.2.",
+      "statement": "For $0\\le j\\le k$, let $\\Gamma_{p^k}(p^j)$ be the kernel of the entrywise reduction $G\\to\\mathrm{SL}_2(\\mathbb Z/p^j\\mathbb Z)$, where $G=\\mathrm{SL}_2(\\mathbb Z/p^k\\mathbb Z)$. In particular $\\Gamma_{p^k}(1)=G$ and $\\Gamma_{p^k}(p^k)=\\{I\\}$. The character is $\\chi(g)=\\operatorname{Tr}(\\rho(g))$ for a finite-dimensional complex irreducible representation $\\rho$ of $G$. It is primitive if $\\rho$ acts nontrivially on $\\Gamma_{p^k}(p^{k-1})$, equivalently if $\\rho$ does not factor through reduction modulo $p^{k-1}$.\n\nDoes there exist an absolute constant $C>0$ such that for every prime $p$, every integer $k\\ge1$, every integer $0\\le j\\le k$, and every primitive irreducible character $\\chi$ of $G$,\n$$\n  \\sum_{g\\in\\Gamma_{p^k}(p^j)} |\\chi(g)|^2\n  \\ \\ge\\ C\\,\\frac{p^{3k-j}}{k-j+1}\\,?\n$$",
+      "title": "Pascadi’s all-level lower bound for the character second moment in SL₂"
+    },
+    "zh": {
+      "contribution": "题目要求以同一个绝对常数控制所有同余层的下界，覆盖中间层 1 ≤ j < k/2。",
+      "credit": "Alexandru Pascadi 于 2025 年 11 月 11 日在 arXiv:2511.08445v1 引理 5.4 后的评注提出全层延伸，2026 年 6 月 21 日的 v2 保留该问题。原引理证明了 j = 0 以及 k/2 ≤ j ≤ k 的情形。",
+      "motivation": "这一局部特征标模平方和出现在 Pascadi 第 5.2 节的非阿贝尔放大估计分母中。全层下界可扩大命题 5.3 和定理 1.2 所用模数分解的范围。",
+      "statement": "对 $0\\le j\\le k$，设 $G=\\mathrm{SL}_2(\\mathbb Z/p^k\\mathbb Z)$，记 $\\Gamma_{p^k}(p^j)$ 为逐项约化 $G\\to\\mathrm{SL}_2(\\mathbb Z/p^j\\mathbb Z)$ 的核。特别地，$\\Gamma_{p^k}(1)=G$，$\\Gamma_{p^k}(p^k)=\\{I\\}$。设 $\\chi(g)=\\operatorname{Tr}(\\rho(g))$，其中 $\\rho$ 是 $G$ 的有限维复不可约表示。如果 $\\rho$ 在 $\\Gamma_{p^k}(p^{k-1})$ 上作用非平凡，等价地，$\\rho$ 无法通过模 $p^{k-1}$ 的约化分解，则称 $\\chi$ 为原始特征标。\n\n是否存在绝对常数 $C>0$，使得对每个素数 $p$、每个整数 $k\\ge1$、每个整数 $0\\le j\\le k$ 以及 $G$ 的每个原始不可约特征标 $\\chi$，均有\n$$\n  \\sum_{g\\in\\Gamma_{p^k}(p^j)} |\\chi(g)|^2\n  \\ \\ge\\ C\\,\\frac{p^{3k-j}}{k-j+1}\\,?\n$$",
+      "title": "Pascadi 的 SL₂ 全层特征标模平方和下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-045204-CA40-pascadi-all-levels-character-second-moment",
+  "review_scope": {
+    "boundary_cases": "Prime 2, k = 1, j = 0, and j = k are all included. The modulus-one and identity-reduction endpoints were independently checked in Lean.",
+    "correspondence": {
+      "conclusion": "The unnormalized sum of squared character moduli is bounded below by C p^(3k−j)/(k−j+1) for an absolute C > 0.",
+      "correspondence": "The frozen manuscript and both registered language statements agree with the published lower bound and its explicit all-level extension. The three manuscript clauses anchor to concrete declarations in the exact Target.lean.",
+      "definitions": "Notation 3.14 gives the congruence kernel, Definition 3.18 gives primitivity, and §3.3 defines characters as traces. The frozen definitions implement these objects directly.",
+      "hypotheses": "All primes, all positive exponents k, all integer levels 0 ≤ j ≤ k, and all primitive irreducible complex characters are included.",
+      "reviewer": "site-review-kY7J7ea8yXJahu-kbrzYR94syYjlZFUrEl0KrkSJPUg",
+      "scope": "The target is the all-level lower-bound question from the remark. The preceding sharpness expectation in the remark would require a matching upper bound with a specified family of character witnesses.",
+      "source_statement": "Alexandru Pascadi, arXiv:2511.08445v2 §5.2 Lemma 5.4 and its immediately following remark Thmremarkx14.p1.1, first posed in v1 §5.2 at Thmremarkx12.p1.1."
+    },
+    "dependencies": "The exact freeze compiled as a proposition using Lean 4.35.0 and the matching dependency manifest with trust level 0 and warnings as errors. The target imports four standard Mathlib modules.",
+    "domains": "Natural numbers for prime, exponent and level, complex finite-dimensional representation spaces, and a positive real absolute constant.",
+    "nonvacuity": "The sign character from SL₂(F₂) ≅ S₃ supplies an explicit primitive irreducible example. At higher exponents a primitive constituent occurs in the faithful regular representation.",
+    "preparer": "site-publication-bfb9c3950c4ff2e8ae3cd62ed6b03e3deeb3a3e7",
+    "reviewer": "site-review-kY7J7ea8yXJahu-kbrzYR94syYjlZFUrEl0KrkSJPUg",
+    "source_sha256": "01360fed703ab2f3e66512656247c5ce185fd95190f81eb00d9b257b17f180b1",
+    "target_digest": "304cbda12828ff3955451249c00e57e297c3ffe9a78504d3e36a16bcc1b37562"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexandru Pascadi"
+    ],
+    "locator": "arXiv:2511.08445v2, §5.2, Remark immediately after Lemma 5.4, all-level extension for 0 ≤ j ≤ k. Same question in v1, §5.2, Remark after Lemma 5.4.",
+    "path": "README.md",
+    "prior_credit": "Pascadi proves the stated bound for j = 0 and k/2 ≤ j ≤ k in Lemma 5.4. The remark proposes extending it to 1 ≤ j < k/2. Notation 3.14 defines the congruence kernel and Definition 3.18 defines primitivity.",
+    "revision": "bfb9c3950c4ff2e8ae3cd62ed6b03e3deeb3a3e7",
+    "sha256": "01360fed703ab2f3e66512656247c5ce185fd95190f81eb00d9b257b17f180b1"
+  },
+  "source_digest": "01360fed703ab2f3e66512656247c5ce185fd95190f81eb00d9b257b17f180b1",
+  "sources": {
+    "README.md": {
+      "sha256": "01360fed703ab2f3e66512656247c5ce185fd95190f81eb00d9b257b17f180b1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Norm\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup\nimport Mathlib.RepresentationTheory.Character\n\nopen scoped BigOperators\n\nabbrev pascadiSL2 (p k : ℕ) :=\n  Matrix.SpecialLinearGroup (Fin 2) (ZMod (p ^ k))\n\ndef pascadiCongruenceKernel (p k j : ℕ) (hj : j ≤ k) : Subgroup (pascadiSL2 p k) :=\n  (Matrix.SpecialLinearGroup.map (n := Fin 2)\n    (ZMod.castHom (pow_dvd_pow p hj) (ZMod (p ^ j)))).ker\n\ndef pascadiPrimitive {p k : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]\n    (ρ : Representation ℂ (pascadiSL2 p k) V) : Prop :=\n  ∃ g : pascadiCongruenceKernel p k (k - 1) (Nat.sub_le k 1), ρ g.val ≠ 1\n\nnoncomputable def pascadiCharacterSquareSum {p k : ℕ} [NeZero (p ^ k)]\n    {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]\n    (ρ : Representation ℂ (pascadiSL2 p k) V) (j : ℕ) (hj : j ≤ k) : ℝ := by\n  classical\n  exact ∑ g : pascadiCongruenceKernel p k j hj, Complex.normSq (ρ.character g.val)\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧\n    ∀ (p k : ℕ) (hp : p.Prime) (_ : 0 < k) (j : ℕ) (hj : j ≤ k),\n      letI : NeZero (p ^ k) := ⟨pow_ne_zero k hp.ne_zero⟩\n      ∀ (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]\n        (ρ : Representation ℂ (pascadiSL2 p k) V),\n        ρ.IsIrreducible → pascadiPrimitive ρ →\n          C * (p : ℝ) ^ (3 * k - j) / ((k - j + 1 : ℕ) : ℝ) ≤\n            pascadiCharacterSquareSum ρ j hj\n",
+    "state": "preparing",
+    "target_digest": "304cbda12828ff3955451249c00e57e297c3ffe9a78504d3e36a16bcc1b37562"
+  },
+  "target_id": "proposition"
+}

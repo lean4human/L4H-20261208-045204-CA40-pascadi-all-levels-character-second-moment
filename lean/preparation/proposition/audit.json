@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For j = 0 the target ring is ZMod 1 and the kernel is the whole group. For j = k the reduction is injective and its kernel is trivial. Both facts were independently checked in Lean.",
+      "clause": "group-and-congruence-kernel",
+      "conclusion": "MonoidHom.ker is the preimage of the identity under this reduction, exactly Γₚₖ(pʲ) as defined by the source.",
+      "definitions": "Fin 2 indexes the two rows and columns, ZMod (p ^ k) is the residue ring, and Matrix.SpecialLinearGroup.map applies ZMod.castHom entrywise. The divisibility p ^ j ∣ p ^ k follows from j ≤ k.",
+      "dependencies": "The exact frozen target imports Mathlib.Data.ZMod.Basic and Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup.",
+      "hypotheses": "The natural numbers and j ≤ k justify reduction at every stated level, including p = 2.",
+      "nonvacuity": "The identity matrix lies in each congruence kernel for every admitted p and k.",
+      "quantifiers": "The kernel is formed for each prime p, integer k ≥ 1 and integer 0 ≤ j ≤ k.",
+      "scope_and_credit": "Pascadi v2 Notation 3.14 gives the special linear group reduction and its kernel. It uses SL₂ throughout this local question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the previous kernel is all of SL₂(Fₚ), so primitive means the representation is nontrivial. Prime 2 is included.",
+      "clause": "primitive-irreducible-character",
+      "conclusion": "The eligible traces are exactly the primitive irreducible characters in Lemma 5.4. The reduction is surjective by Notation 3.14, so the nontrivial action condition agrees with failure to factor through the previous level.",
+      "definitions": "Representation.character takes the linear trace. The primitivity predicate exhibits a kernel element acting by a map different from the identity. Every finite-dimensional complex representation of the finite group admits an invariant positive-definite Hermitian form by averaging, so the paper’s unitary convention gives the same characters.",
+      "dependencies": "Mathlib.RepresentationTheory.Character supplies Representation.character and the underlying representation and irreducibility APIs.",
+      "hypotheses": "Mathlib irreducibility applies to the given finite-dimensional complex representation. Since k ≥ 1, k − 1 agrees with the previous level in Definition 3.18.",
+      "nonvacuity": "The permutation action of SL₂(F₂) on the three nonzero vectors gives the S₃ action, whose sign character is a primitive irreducible example at p = 2, k = 1.",
+      "quantifiers": "For each p, k and j, the target ranges over finite-dimensional complex representations satisfying irreducibility and primitivity.",
+      "scope_and_credit": "Pascadi v2 §3.3 gives the character convention, and Definition 3.18 gives the primitive condition and its factorization equivalent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes j = 0 and j = k. Since j ≤ k, 3k − j is an ordinary nonnegative difference and k − j + 1 is positive. At j = k the denominator is 1 and the exponent is 2k.",
+      "clause": "uniform-all-level-second-moment",
+      "conclusion": "The sum of |χ(g)|² over the whole congruence kernel is at least C p^(3k−j)/(k−j+1).",
+      "definitions": "Complex.normSq equals the square of the complex modulus. The finite sum over the kernel subtype includes each element once. Real powers with natural exponent and real division encode the expression on the right of Lemma 5.4.",
+      "dependencies": "The exact frozen declaration and boundary checks elaborated in Lean 4.35.0 with the nine package revisions in the repository manifest, including Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The assumptions are that p is prime, k is positive, j is a natural number with j ≤ k, and ρ is a finite-dimensional irreducible complex representation with pascadiPrimitive ρ.",
+      "nonvacuity": "Admissible triples include p = 2, k = 3, j = 1 in the intermediate range. A nontrivial highest-layer character occurs in some irreducible constituent of the regular representation because the regular action of the nonidentity unipotent I + p^(k−1)E₁₂ is nontrivial.",
+      "quantifiers": "One positive real C precedes all choices of p, k, j and representations, expressing the absolute constant in the unsubscripted ≫ symbol.",
+      "scope_and_credit": "The bound is from Pascadi’s Lemma 5.4, and the full range is the explicit extension in the following remark in both versions. The accompanying sharpness expectation concerns upper-bound witnesses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e13937b53713813f5a0675e1314d552169f3536c9e7b09bf56127ddb964f2e34",
+  "repository": "lean4human/L4H-20261208-045204-CA40-pascadi-all-levels-character-second-moment",
+  "reviewer_operation": "site-review-kY7J7ea8yXJahu-kbrzYR94syYjlZFUrEl0KrkSJPUg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both arXiv versions state the same lower-bound formula in Lemma 5.4 and explicitly give the full 0 ≤ j ≤ k range in the next remark. §3.1 fixes the constant as absolute. The Lean matrix group, characters, previous-layer condition, endpoints and inequality agree with Notation 3.14, Definition 3.18 and the manuscript. The paper proves the two stated ranges and leaves 1 ≤ j < k/2 open at the source. The same-paper return-word questions have different domains and conclusions.",
+  "source_digest": "01360fed703ab2f3e66512656247c5ce185fd95190f81eb00d9b257b17f180b1",
+  "target_id": "proposition"
+}
