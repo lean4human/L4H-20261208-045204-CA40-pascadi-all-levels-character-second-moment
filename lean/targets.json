@@ -24,6 +24,30 @@
           "value": "该下界控制 Pascadi 非阿贝尔放大不等式的分母。推广到全部层数可为命题 5.3 和定理 1.2 中更广的模数分解范围提供所需的局部特征标估计。"
         }
       },
+      "review": {
+        "boundary_cases": "Prime 2, k = 1, j = 0, and j = k are all included. The modulus-one and identity-reduction endpoints were independently checked in Lean.",
+        "correspondence": {
+          "conclusion": "The unnormalized sum of squared character moduli is bounded below by C p^(3k−j)/(k−j+1) for an absolute C > 0.",
+          "correspondence": "The frozen manuscript and both registered language statements agree with the published lower bound and its explicit all-level extension. The three manuscript clauses anchor to concrete declarations in the exact Target.lean.",
+          "definitions": "Notation 3.14 gives the congruence kernel, Definition 3.18 gives primitivity, and §3.3 defines characters as traces. The frozen definitions implement these objects directly.",
+          "hypotheses": "All primes, all positive exponents k, all integer levels 0 ≤ j ≤ k, and all primitive irreducible complex characters are included.",
+          "reviewer": "site-review-kY7J7ea8yXJahu-kbrzYR94syYjlZFUrEl0KrkSJPUg",
+          "scope": "The target is the all-level lower-bound question from the remark. The preceding sharpness expectation in the remark would require a matching upper bound with a specified family of character witnesses.",
+          "source_statement": "Alexandru Pascadi, arXiv:2511.08445v2 §5.2 Lemma 5.4 and its immediately following remark Thmremarkx14.p1.1, first posed in v1 §5.2 at Thmremarkx12.p1.1."
+        },
+        "dependencies": "The exact freeze compiled as a proposition using Lean 4.35.0 and the matching dependency manifest with trust level 0 and warnings as errors. The target imports four standard Mathlib modules.",
+        "domains": "Natural numbers for prime, exponent and level, complex finite-dimensional representation spaces, and a positive real absolute constant.",
+        "evidence": {
+          "audit_sha256": "be72def43fd606c21fc8c00a10cbb269a83aeb2aef7924d3567877c7affae6bf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e13937b53713813f5a0675e1314d552169f3536c9e7b09bf56127ddb964f2e34"
+        },
+        "nonvacuity": "The sign character from SL₂(F₂) ≅ S₃ supplies an explicit primitive irreducible example. At higher exponents a primitive constituent occurs in the faithful regular representation.",
+        "preparer": "site-publication-bfb9c3950c4ff2e8ae3cd62ed6b03e3deeb3a3e7",
+        "reviewer": "site-review-kY7J7ea8yXJahu-kbrzYR94syYjlZFUrEl0KrkSJPUg",
+        "source_sha256": "01360fed703ab2f3e66512656247c5ce185fd95190f81eb00d9b257b17f180b1",
+        "target_digest": "304cbda12828ff3955451249c00e57e297c3ffe9a78504d3e36a16bcc1b37562"
+      },
       "source": {
         "authors": [
           "Alexandru Pascadi"
@@ -34,7 +58,7 @@
         "revision": "bfb9c3950c4ff2e8ae3cd62ed6b03e3deeb3a3e7",
         "sha256": "01360fed703ab2f3e66512656247c5ce185fd95190f81eb00d9b257b17f180b1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "304cbda12828ff3955451249c00e57e297c3ffe9a78504d3e36a16bcc1b37562"
     }
   }
